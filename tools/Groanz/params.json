@@ -1,0 +1,401 @@
+{
+ "params": [
+  {
+   "index": 0,
+   "name": "Out Level",
+   "display": "70 %",
+   "default": 0.7,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 1,
+   "name": "Equation",
+   "display": "Twin Saw",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Twin Saw",
+    "Hollow Organ",
+    "Pulse Sweep",
+    "Fold Bell",
+    "Two Clocks",
+    "Ladder",
+    "Old Tune",
+    "Plucks",
+    "Thump",
+    "Cross Beat",
+    "Box Kit",
+    "Lattice",
+    "Weave",
+    "Square Law",
+    "Runaway",
+    "Static"
+   ]
+  },
+  {
+   "index": 2,
+   "name": "A0",
+   "display": "64",
+   "default": 0.25098039215686274,
+   "kind": "int",
+   "choices": []
+  },
+  {
+   "index": 3,
+   "name": "A1",
+   "display": "96",
+   "default": 0.3764705882352941,
+   "kind": "int",
+   "choices": []
+  },
+  {
+   "index": 4,
+   "name": "A2",
+   "display": "32",
+   "default": 0.12549019607843137,
+   "kind": "int",
+   "choices": []
+  },
+  {
+   "index": 5,
+   "name": "Sample Rate",
+   "display": "8.0 kHz",
+   "default": 0.67,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 6,
+   "name": "Osc Level",
+   "display": "80 %",
+   "default": 0.8,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 7,
+   "name": "Noise Level",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 8,
+   "name": "Cut",
+   "display": "1.5 kHz",
+   "default": 0.62,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 9,
+   "name": "Rez",
+   "display": "40 %",
+   "default": 0.4,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 10,
+   "name": "Mod",
+   "display": "25 %",
+   "default": 0.25,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 11,
+   "name": "LFO Wave",
+   "display": "Triangle",
+   "default": 0.42857142857142855,
+   "kind": "choice",
+   "choices": [
+    "Ramp Up",
+    "Ramp Down",
+    "Square",
+    "Triangle",
+    "Sine",
+    "Sweep",
+    "Rnd Levels",
+    "Rnd Slopes"
+   ]
+  },
+  {
+   "index": 12,
+   "name": "LFO Rate",
+   "display": "0.37 Hz",
+   "default": 0.4,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 13,
+   "name": "LFO Sync",
+   "display": "Free",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Free",
+    "4 Bars",
+    "2 Bars",
+    "1 Bar",
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16"
+   ]
+  },
+  {
+   "index": 14,
+   "name": "LFO to Time",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 15,
+   "name": "Delay Time",
+   "display": "309 ms",
+   "default": 0.7,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 16,
+   "name": "Delay Sync",
+   "display": "Free",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Free",
+    "1/16",
+    "1/8T",
+    "1/8",
+    "1/8D",
+    "1/4T",
+    "1/4",
+    "1/4D",
+    "1/2"
+   ]
+  },
+  {
+   "index": 17,
+   "name": "Delay Mix",
+   "display": "30 %",
+   "default": 0.3,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 18,
+   "name": "Feedback",
+   "display": "45 %",
+   "default": 0.42857142857142855,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 19,
+   "name": "Reverse",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 20,
+   "name": "Grit",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 21,
+   "name": "Reverb Decay",
+   "display": "3.02 s",
+   "default": 0.55,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 22,
+   "name": "Reverb",
+   "display": "30 %",
+   "default": 0.3,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 23,
+   "name": "Freeze",
+   "display": "Off",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "index": 24,
+   "name": "Hold",
+   "display": "On",
+   "default": 1.0,
+   "kind": "choice",
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "index": 25,
+   "name": "Key Track",
+   "display": "Off",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "index": 26,
+   "name": "Restart On Key",
+   "display": "Off",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "index": 27,
+   "name": "Velocity",
+   "display": "30 %",
+   "default": 0.3,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 28,
+   "name": "Wheel to Cut",
+   "display": "50 %",
+   "default": 0.5,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 29,
+   "name": "Fade In",
+   "display": "33 ms",
+   "default": 0.25,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 30,
+   "name": "Fade Out",
+   "display": "105 ms",
+   "default": 0.4,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 31,
+   "name": "Pads Pick Eq",
+   "display": "Off",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "Off",
+    "On"
+   ]
+  },
+  {
+   "index": 32,
+   "name": "Width",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 33,
+   "name": "A Slew",
+   "display": "0 ms",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 34,
+   "name": "Wander",
+   "display": "0 %",
+   "default": 0.0,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 35,
+   "name": "Wander Rate",
+   "display": "0.10 Hz",
+   "default": 0.3,
+   "kind": "float",
+   "choices": []
+  },
+  {
+   "index": 36,
+   "name": "Seed",
+   "display": "1",
+   "default": 0.010101010101010102,
+   "kind": "int",
+   "choices": []
+  },
+  {
+   "index": 37,
+   "name": "Stop",
+   "display": "-",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "-",
+    "Stop"
+   ]
+  },
+  {
+   "index": 38,
+   "name": "Equation Down",
+   "display": "-",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "-",
+    "Go"
+   ]
+  },
+  {
+   "index": 39,
+   "name": "Equation Up",
+   "display": "-",
+   "default": 0.0,
+   "kind": "choice",
+   "choices": [
+    "-",
+    "Go"
+   ]
+  },
+  {
+   "index": 40,
+   "name": "Eyes",
+   "display": "0",
+   "default": 0.0,
+   "kind": "int",
+   "choices": []
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "groanz",
+  "kind": "instrument",
+  "family": "Synth",
+  "style": "experimental",
+  "tags": [
+    "drone",
+    "noise",
+    "filter",
+    "delay",
+    "reverb"
+  ],
+  "clap": [
+    "instrument",
+    "synthesizer"
+  ],
+  "vst3": "Instrument|Synth"
+}
