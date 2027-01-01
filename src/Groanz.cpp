@@ -36,12 +36,13 @@ public:
     }
 
     void prepare(double sampleRate, int) override { pull(); eng_->prepare(sampleRate); rate_ = sampleRate; settle_ = 0; }
-    void reset() override { pull(); eng_->reset(); settle_ = 0; }
+    void reset() override { pull(); eng_->reset(); settle_ = 0; eqBefore_ = -1; }     // also after a preset or a project load
 
     void process(mpc::ProcessContext& ctx) override
     {
         keys();
         pull();
+        padsOff();
         if (ctx.transport.valid && ctx.transport.tempoValid && ctx.transport.bpm > 1) eng_->bpm = (float)ctx.transport.bpm;
         eng_->transportPlaying = ctx.transport.valid && ctx.transport.playing && ctx.transport.ppqValid;
         if (eng_->transportPlaying) eng_->ppq = ctx.transport.ppqPos;
@@ -90,7 +91,7 @@ private:
         i.name = "Groanz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'r', 'o', 'n');
-        i.version = 1000;
+        i.version = 1010;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;
@@ -99,6 +100,16 @@ private:
     void pull()
     {
         for (int i = 0; i < kNumParams; ++i) eng_->target[i] = get(i);
+    }
+    // Pads EQ switched off: the equation from before the first pad comes back, unless it was changed some other way since.
+    void padsOff()
+    {
+        if (eqBefore_ < 0 || getInt(p_pads) != 0) return;
+        if (getInt(p_eq) == eqPicked_) {
+            tell(p_eq, (float)eqBefore_);
+            eng_->target[p_eq] = (float)eqBefore_;
+        }
+        eqBefore_ = -1;
     }
     void tell(int index, float v)
     {
@@ -135,6 +146,8 @@ private:
         if (e.isNoteOn()) {
             eng_->noteOn(e.note(), e.velocity() / 127.f);
             if (eng_->padPicked >= 0) {
+                if (eqBefore_ < 0 || getInt(p_eq) != eqPicked_) eqBefore_ = getInt(p_eq);   // first pad, or chosen by hand since
+                eqPicked_ = eng_->padPicked;
                 tell(p_eq, (float)eng_->padPicked);
                 eng_->padPicked = -1;
             }
@@ -150,6 +163,7 @@ private:
     std::unique_ptr<gz::Engine> eng_;
     double rate_ = 44100.0;
     int settle_ = 0, since_ = 0;
+    int eqBefore_ = -1, eqPicked_ = -1;    // the equation before the pads took over, and the pads' last pick
 };
 
 } // namespace

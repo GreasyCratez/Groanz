@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE, SLUG, UID, VERSION = 'Groanz', 'groanz', 'Gron', '0.1.0'
+TITLE, SLUG, UID, VERSION = 'Groanz', 'groanz', 'Gron', '0.1.1'
 
 params = {}      # id -> dict
 

@@ -1,11 +1,11 @@
-# GreasyCratez Groanz 0.1.0
+# GreasyCratez Groanz 0.1.1
 
 ![Groanz](docs/screenshots/groanz.png)
 
 A one-voice drone box for the MPC: an **equation oscillator** and white noise into a low-pass that screams, then a
 delay with Reverse and Grit, then a reverb that freezes.
 
-**Status: 0.1.0, tested on an MPC Key 61.** The CPU load on the MPC has not been measured.
+**Status: 0.1.1, tested on an MPC Key 61.** The CPU load on the MPC has not been measured.
 
 **Width** (on SPACE) spreads the second oscillator and the reverb; at 0 it is mono. A high-pass at 28 Hz sits on the
 source, so very slow patterns do not fill the output with sound nobody can hear. With Hold off, the engine rests once
@@ -77,6 +77,7 @@ capitals are our own 5 x 7 squares (`tools/font5x7.py`); other print is Barlow S
 
 ## Changes
 
+- 0.1.1: switch Pads EQ off and the equation from before the pads comes back. Before, the last pad's sound stayed.
 - 0.1.0: first public release.
 
 ## Contact

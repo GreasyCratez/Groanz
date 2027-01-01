@@ -48,6 +48,16 @@ int main(int, char** v)
     midi(0x90, 60, 100); run(1); midi(0xB0, 123, 0); run(2.5); run(0.5); check(peak == 0, "all-notes-off (CC 123): silence");
     midi(0x90, 60, 100); run(1); midi(0xB0, 120, 0); run(2.5); run(0.5); check(peak == 0, "all-sound-off (CC 120): silence");
     e->setParameter(e, p_pads, 1.f); midi(0x90, 36 + 6, 100); run(0.1); check(eq() == 6, "Pads EQ: note 42 picks equation 7");
+    // Discord report 2027-01-01: the sound the pads picked stayed after Pads EQ was switched off
+    auto key = [&](int n) { midi(0x90, n, 100); run(0.1); midi(0x80, n, 0); run(0.05); };
+    auto pads = [&](bool on) { e->setParameter(e, p_pads, on ? 1.f : 0.f); run(0.02); };
+    pads(false); e->setParameter(e, p_hold, 0.f); e->setParameter(e, p_eq, 3 / 15.f); run(0.05);
+    pads(true); key(40); key(47); check(eq() == 11, "Pads EQ: the last pad counts");
+    pads(false); check(eq() == 3, "Pads EQ off: the equation from before the pads is back");
+    key(40); check(eq() == 3, "Pads EQ off: pads leave the equation alone");
+    pads(true); pads(false); check(eq() == 3, "Pads EQ on and off without a pad: nothing moves");
+    pads(true); key(40); e->setParameter(e, p_eq, 9 / 15.f); run(0.05); pads(false); check(eq() == 9, "Equation knob after the pads: the knob's choice stays");
+    pads(true); key(40); d(effSetProgram, 0, 5); run(0.1); check(eq() == 4 && e->getParameter(e, p_pads) == 0, "A preset after the pads: the preset's equation stays");
     const int shown[] = {p_rate, p_cut, p_lfor, p_dtime, p_rdec, p_fin, p_wrate, p_slew, p_eq, p_a0};
     for (int i : shown) { char name[128] = {0}, text[128] = {0}; d(effGetParamName, i, 0, name); d(effGetParamDisplay, i, 0, text); std::printf("     %-14s %s\n", name, text); }
     d(effMainsChanged, 0, 0); d(effClose);
